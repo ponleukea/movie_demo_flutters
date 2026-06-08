@@ -5,8 +5,7 @@ import 'package:movie_demo_app/l10n/app_locale.dart';
 import 'package:movie_demo_app/presentation/locale/locale_provider.dart';
 
 class Profile extends ConsumerWidget {
-  final FlutterLocalization _localization = FlutterLocalization.instance;
-  Profile({super.key});
+  const Profile({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:movie_demo_app/core/api_end_poit.dart';
 import 'package:movie_demo_app/data/models/movie_response_model.dart';
 
 abstract class MovieRemoteDataSource {
@@ -13,7 +14,7 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
 
   @override
   Future<MovieResponseModel> getMoviesList() async {
-    final response = await dio.get<dynamic>('/movies.json');
+    final response = await dio.get<dynamic>(ApiEndPoit.instance.moviesList);
     final data = response.data is String
         ? jsonDecode(response.data as String)
         : response.data;

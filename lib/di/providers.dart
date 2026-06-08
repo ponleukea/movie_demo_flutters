@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movie_demo_app/const/string_const.dart';
+import 'package:movie_demo_app/core/network/app_interceptor.dart';
 import 'package:movie_demo_app/data/datasources/movie_remote_data_source.dart';
 import 'package:movie_demo_app/data/repositoried/movie_repository_impl.dart';
 import 'package:movie_demo_app/domain/repositories/movie_repository.dart';
@@ -12,10 +13,17 @@ final dioProvider = Provider<Dio>((ref) {
   dio.options.baseUrl = StringConst.baseUrl;
   dio.options.connectTimeout = const Duration(seconds: 30);
   dio.options.receiveTimeout = const Duration(seconds: 30);
+  dio.options.headers = {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+  };
+  dio.interceptors.add(AppInterceptor());
   dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+  ref.onDispose(() {
+    dio.close();
+  });
   return dio;
 });
-
 
 final movieRemoteDataSourceProvider = Provider<MovieRemoteDataSource>((ref) {
   final dio = ref.watch(dioProvider);

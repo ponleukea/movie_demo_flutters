@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 
 extension DioErrorMessage on DioException {
-  
   String get errorMessage {
     switch (type) {
       case DioExceptionType.connectionError:

@@ -1,4 +1,4 @@
-// presentation/locale/locale_provider.dart
+
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,8 +11,8 @@ class LocaleNotifier extends Notifier<String> {
   String build() => 'en';
 
   void change(String code) {
-    FlutterLocalization.instance.translate(code); // tell the package
-    state = code;                                  // trigger Riverpod rebuild
+    FlutterLocalization.instance.translate(code);
+    state = code;
   }
 
   void toggle() => change(state == 'en' ? 'km' : 'en');

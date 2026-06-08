@@ -28,21 +28,6 @@ class MovieApp extends ConsumerStatefulWidget {
 }
 
 class _MovieAppState extends ConsumerState<MovieApp> {
-  // final _localization = FlutterLocalization.instance;
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   _localization.init(
-  //     mapLocales: const [
-  //       MapLocale('en', AppLocale.EN),
-  //       MapLocale('km', AppLocale.KM),
-  //     ],
-  //     initLanguageCode: 'en',
-  //     source: LocalizationSource.map,
-  //   );
-  // }
-
   @override
   Widget build(BuildContext context) {
     ref.watch(localeProvider);
